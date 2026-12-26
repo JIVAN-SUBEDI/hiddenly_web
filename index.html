@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#138A45" />
+    <meta name="referrer" content="same-origin" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>Hiddenly</title>
+    <script>
+      // Apply the saved appearance before the first paint.
+      try {
+        var m = localStorage.getItem('hiddenly_theme') || 'light'
+        if (m === 'dark' || (m === 'system' && matchMedia('(prefers-color-scheme: dark)').matches))
+          document.documentElement.dataset.theme = 'dark'
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
